@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecetApp - Tu Chef Personal con IA</title>
+    <link rel="icon" href="img1.png" type="image/png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 2rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .process {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 2rem;
+        }
+
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .pricing {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 2rem;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .price-features li {
+            padding: 0.5rem 0;
+        }
+
+        .download {
+            background: #667eea;
+            color: white;
+            padding: 80px 2rem;
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .app-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-button:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🍳 RecetApp</div>
+            <ul class="nav-links">
+                <li><a href="#features">Características</a></li>
+                <li><a href="#process">Cómo Funciona</a></li>
+                <li><a href="#pricing">Precios</a></li>
+                <li><a href="#download">Descargar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Cocina lo que tienes, sin desperdiciar nada</h1>
+        <p>RecetApp te ayuda a crear recetas deliciosas con los ingredientes que ya tienes en casa</p>
+        <a href="#download" class="cta-button">Descargar Gratis</a>
+    </section>
+
+    <section id="features" class="features">
+        <h2>¿Por qué RecetApp?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Inteligencia Artificial</h3>
+                <p>Nuestra IA analiza tus ingredientes y te sugiere las mejores recetas personalizadas para ti.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Proceso Guiado</h3>
+                <p>Paso a paso, te guiamos en la preparación de cada receta con instrucciones claras y sencillas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Cero Desperdicio</h3>
+                <p>Aprovecha al máximo tus ingredientes y reduce el desperdicio de alimentos en tu hogar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Ahorra Dinero</h3>
+                <p>No necesitas comprar ingredientes extras. Cocina con lo que ya tienes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Rápido y Fácil</h3>
+                <p>Encuentra recetas según el tiempo que tengas disponible para cocinar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Preferencias Personales</h3>
+                <p>Ajusta las recetas según tus alergias, dietas y preferencias alimentarias.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="process-container">
+            <h2>Cómo Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Ingresa tus Ingredientes</h3>
+                    <p>Escribe o escanea los ingredientes que tienes disponibles en tu cocina.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Recibe Sugerencias</h3>
+                    <p>Nuestra IA te presenta las mejores recetas basadas en lo que tienes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Cocina Paso a Paso</h3>
+                    <p>Sigue las instrucciones guiadas con temporizadores y notificaciones.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>¡Disfruta!</h3>
+                    <p>Degusta tu platillo casero y comparte tu experiencia con la comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2>Elige tu Plan</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Gratis</h3>
+                <div class="price">$0</div>
+                <p>Para empezar</p>
+                <ul class="price-features">
+                    <li>✓ 10 recetas al mes</li>
+                    <li>✓ Ingredientes básicos</li>
+                    <li>✓ Guía paso a paso</li>
+                    <li>✓ Soporte por email</li>
+                </ul>
+                <button class="cta-button">Comenzar</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Premium</h3>
+                <div class="price">$4.99</div>
+                <p>Por mes</p>
+                <ul class="price-features">
+                    <li>✓ Recetas ilimitadas</li>
+                    <li>✓ Todos los ingredientes</li>
+                    <li>✓ Videos tutoriales</li>
+                    <li>✓ Lista de compras inteligente</li>
+                    <li>✓ Sin anuncios</li>
+                    <li>✓ Soporte prioritario</li>
+                </ul>
+                <button class="cta-button">Suscribirse</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Familia</h3>
+                <div class="price">$7.99</div>
+                <p>Por mes</p>
+                <ul class="price-features">
+                    <li>✓ Todo de Premium</li>
+                    <li>✓ Hasta 5 usuarios</li>
+                    <li>✓ Perfiles personalizados</li>
+                    <li>✓ Planificador de menús</li>
+                    <li>✓ Recetas compartidas</li>
+                </ul>
+                <button class="cta-button">Suscribirse</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="download">
+        <h2>Descarga RecetApp Ahora</h2>
+        <p>Disponible para iOS y Android</p>
+        <div class="app-buttons">
+            <a href="#" class="app-button">
+                <span style="font-size: 2rem;">📱</span>
+                <div>
+                    <small>Descarga en</small><br>
+                    <strong>App Store</strong>
+                </div>
+            </a>
+            <a href="#" class="app-button">
+                <span style="font-size: 2rem;">🤖</span>
+                <div>
+                    <small>Disponible en</small><br>
+                    <strong>Google Play</strong>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 RecetApp. Todos los derechos reservados.</p>
+        <p>Cocina inteligente, vida sostenible 🌍</p>
+    </footer>
+</body>
+</html>
